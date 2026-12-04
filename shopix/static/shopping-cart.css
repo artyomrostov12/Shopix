@@ -1,0 +1,459 @@
+/* ========== 1. ЦВЕТА И ОБЩИЕ НАСТРОЙКИ ========== */
+/* Все цвета лежат здесь. Захочешь поменять оттенок — меняешь в одном месте. */
+:root{
+    --bg: #0a0615;              /* фон страницы */
+    --sidebar: #0d0820;         /* фон сайдбара */
+    --card: #150e2e;            /* фон карточек */
+    --card-light: #1d1440;      /* светлее карточки (кнопки +/−, поля) */
+    --border: rgba(139, 92, 246, 0.18);
+    --accent: #7c3aed;          /* основной фиолетовый */
+    --accent-light: #a855f7;    /* светлый фиолетовый (ссылки) */
+    --text: #ffffff;
+    --text-muted: #b6aad6;      /* приглушённый текст */
+    --radius: 20px;             /* скругление карточек */
+}
+
+*{
+    box-sizing: border-box;     /* padding не увеличивает размер блока */
+    margin: 0;
+    padding: 0;
+}
+
+a{
+    text-decoration: none;
+    color: inherit;
+}
+
+ul{
+    list-style: none;
+}
+
+button,
+input{
+    font: inherit;              /* кнопки и поля берут шрифт страницы */
+    color: inherit;
+}
+
+button{
+    cursor: pointer;
+    border: none;
+}
+
+/* Размер всех иконок lucide */
+svg.lucide{
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+/* Видимая рамка при навигации с клавиатуры (Tab) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible{
+    outline: 2px solid var(--accent-light);
+    outline-offset: 2px;
+}
+
+
+/* ========== 2. КАРКАС СТРАНИЦЫ ========== */
+body{
+    display: grid;
+    grid-template-columns: 280px 1fr;   /* слева сайдбар, справа всё остальное */
+    min-height: 100vh;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(ellipse at bottom right, rgba(124, 58, 237, 0.35), transparent 55%),
+        var(--bg);
+}
+
+.content{
+    display: flex;
+    flex-direction: column;
+    padding: 24px 32px 32px;
+    gap: 32px;
+}
+
+
+/* ========== 3. САЙДБАР ========== */
+.sidebar{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;     /* меню наверху, скидка внизу */
+    padding: 28px 20px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+}
+
+.logo{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px;
+    margin-bottom: 48px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.logo svg.lucide{
+    width: 36px;
+    height: 36px;
+    color: var(--accent-light);
+}
+
+.navigation ul{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Ссылки меню выглядят как плашки */
+.navigation li a{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    border-radius: 16px;
+    font-size: 18px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.navigation li a:hover{
+    background: var(--card-light);
+}
+
+/* Текущая страница */
+.navigation li a.active{
+    background: linear-gradient(135deg, #6d28f0, #8b5cf6);
+    box-shadow: 0 8px 24px rgba(124, 58, 237, 0.45);
+}
+
+/* Блок «Скидка 10%» внизу */
+.discount{
+    padding: 20px;
+    border-radius: var(--radius);
+    background: var(--card);
+    border: 1px solid var(--border);
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+
+/* ========== 4. ШАПКА (поиск, колокольчик, аватар) ========== */
+header{
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.search{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1;                            /* поиск занимает всё свободное место */
+    padding: 0 24px;
+    height: 56px;
+    border-radius: 28px;
+    background: var(--card);
+    border: 1px solid var(--border);
+}
+
+.search input{
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    font-size: 16px;
+}
+
+.search input::placeholder{
+    color: var(--text-muted);
+}
+
+/* Когда в поле курсор, рамка всей строки подсвечивается */
+.search:focus-within{
+    border-color: var(--accent-light);
+}
+
+header > button{
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: none;
+}
+
+header > button:hover{
+    background: var(--card-light);
+}
+
+header img{
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;                  /* фото не сплющивается */
+    background: var(--accent);
+    border: 2px solid var(--accent-light);
+}
+
+
+/* ========== 5. ОСНОВНАЯ ЧАСТЬ: список и итог ========== */
+main{
+    display: grid;
+    grid-template-columns: 1fr 380px;   /* список слева, итог справа */
+    gap: 32px;
+    align-items: start;
+    flex: 1;
+}
+
+/* Левая часть: заголовок + товары */
+.cart-list{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 100%;
+}
+
+.cart-list h1{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 40px;
+    line-height: 1.1;
+}
+
+.cart-list h1 svg.lucide{
+    width: 52px;
+    height: 52px;
+    color: var(--accent-light);
+}
+
+.cart-list > span{
+    margin: -8px 0 12px 68px;           /* подпись «Ваши товары» под заголовком */
+    font-size: 18px;
+}
+
+/* Ссылка «Продолжить покупки» прижата вниз */
+.cart-list > a{
+    margin-top: auto;
+    padding-top: 24px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--accent-light);
+}
+
+.cart-list > a::before{
+    content: "← ";
+}
+
+.cart-list > a:hover{
+    text-decoration: underline;
+}
+
+
+/* ========== 6. БЛОК «ИТОГО» (правая колонка) ========== */
+.summary{
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 28px;
+    border-radius: var(--radius);
+    background: var(--card);
+    border: 1px solid var(--border);
+}
+
+/* Главная кнопка */
+.summary > button{
+    height: 60px;
+    border-radius: 18px;
+    font-size: 20px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #6d28f0, #8b5cf6);
+    box-shadow: 0 8px 24px rgba(124, 58, 237, 0.45);
+    transition: transform 0.15s;
+}
+
+.summary > button:hover{
+    transform: translateY(-2px);
+}
+
+/* Промокод: поле и кнопка в одной строке */
+.promo{
+    display: flex;
+    height: 52px;
+    border-radius: 16px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.promo input{
+    flex: 1;
+    min-width: 0;                       /* чтобы поле могло сжиматься */
+    padding: 0 16px;
+    background: none;
+    border: none;
+    outline: none;
+}
+
+.promo input::placeholder{
+    color: var(--text-muted);
+}
+
+.promo button{
+    padding: 0 20px;
+    font-weight: 600;
+    background: var(--card-light);
+    border-left: 1px solid var(--accent);
+}
+
+.promo button:hover{
+    background: var(--accent);
+}
+
+.summary p{
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+
+/* ========== 7. НА БУДУЩЕЕ: карточка товара и «Итого» ========== */
+/* Этих элементов в HTML пока нет. Когда добавишь их с такими классами, стили уже будут готовы. */
+
+/* <li class="cart-item"> — одна строка товара */
+.cart-item{
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 24px;
+    border-radius: var(--radius);
+    background: var(--card);
+    border: 1px solid var(--border);
+}
+
+.cart-item img{
+    width: 100px;
+    height: 100px;
+    padding: 8px;
+    object-fit: contain;
+    border-radius: 16px;
+    background: var(--card-light);
+}
+
+.cart-item h3{
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.cart-item .price{
+    margin-top: 8px;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.cart-item .info{
+    flex: 1;                            /* название и цена занимают середину */
+}
+
+/* Кнопки − 1 + */
+.quantity{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 16px;
+    background: var(--card-light);
+}
+
+.quantity button{
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--card);
+}
+
+.quantity span{
+    min-width: 48px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* Кнопка удаления (мусорка) */
+.remove{
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    background: none;
+}
+
+.remove:hover{
+    color: #f87171;
+}
+
+/* <p class="total"> — строка «Итого  129 970 ₽» */
+.total{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.total strong{
+    font-size: 36px;
+}
+
+
+/* ========== 8. ПЛАНШЕТЫ И ТЕЛЕФОНЫ ========== */
+@media (max-width: 1100px){
+    main{
+        grid-template-columns: 1fr;     /* итог уходит под список */
+    }
+}
+
+@media (max-width: 800px){
+    body{
+        grid-template-columns: 1fr;     /* сайдбар уходит наверх */
+    }
+
+    .sidebar{
+        gap: 24px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .logo{
+        margin-bottom: 24px;
+    }
+
+    .content{
+        padding: 20px 16px;
+    }
+}
+#cart-items{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;                  /* расстояние между карточками */
+}
+
+.summary .total{
+    color: var(--text);         /* без этого «Итого» будет серым */
+}
+
+.empty{
+    padding: 32px;
+    text-align: center;
+    color: var(--text-muted);
+    border-radius: var(--radius);
+    background: var(--card);
+    border: 1px dashed var(--border);
+}

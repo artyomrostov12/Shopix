@@ -1,0 +1,611 @@
+/* ========== 1. ЦВЕТА ========== */
+/* Тёмная тема — по умолчанию */
+:root{
+    --bg: #0a0615;
+    --sidebar: #0d0820;
+    --card: #150e2e;
+    --card-light: #1d1440;
+    --border: rgba(139, 92, 246, 0.18);
+    --accent: #7c3aed;
+    --accent-light: #a855f7;
+    --text: #ffffff;
+    --text-muted: #b6aad6;
+    --success: #4ade80;     /* «Доставлен» */
+    --danger: #f87171;      /* «Отменён» и выход */
+    --radius: 20px;
+}
+
+/* Светлая тема: JS ставит на <html> data-theme="light" */
+:root[data-theme="light"]{
+    --bg: #f5f3ff;
+    --sidebar: #ffffff;
+    --card: #ffffff;
+    --card-light: #ede9fe;
+    --border: rgba(124, 58, 237, 0.2);
+    --accent-light: #7c3aed;
+    --text: #1a1033;
+    --text-muted: #6b6185;
+    --success: #16a34a;
+    --danger: #dc2626;
+}
+
+
+/* ========== 2. ОБЩИЕ НАСТРОЙКИ ========== */
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+a{
+    text-decoration: none;
+    color: inherit;
+}
+
+ul{
+    list-style: none;
+}
+
+button,
+input{
+    font: inherit;
+    color: inherit;
+}
+
+button{
+    cursor: pointer;
+    border: none;
+}
+
+svg.lucide{
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible{
+    outline: 2px solid var(--accent-light);
+    outline-offset: 2px;
+}
+
+
+/* ========== 3. КАРКАС ========== */
+body{
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: 100vh;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(ellipse at bottom right, rgba(124, 58, 237, 0.3), transparent 55%),
+        var(--bg);
+}
+
+.content{
+    display: flex;
+    flex-direction: column;
+    padding: 24px 32px 32px;
+    gap: 28px;
+}
+
+
+/* ========== 4. САЙДБАР ========== */
+.sidebar{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;     /* меню наверху, остальное внизу */
+    gap: 32px;
+    padding: 28px 20px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+}
+
+.logo{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px;
+    margin-bottom: 48px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.logo svg.lucide{
+    width: 36px;
+    height: 36px;
+    color: var(--accent-light);
+}
+
+.navigation ul{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.navigation li a{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    border-radius: 16px;
+    font-size: 18px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.navigation li a:hover{
+    background: var(--card-light);
+}
+
+.navigation li a.active{
+    color: #ffffff;
+    background: linear-gradient(135deg, #6d28f0, #8b5cf6);
+    box-shadow: 0 8px 24px rgba(124, 58, 237, 0.45);
+}
+
+.sidebar-bottom{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Переключатель темы: солнце / луна */
+.theme-toggle{
+    display: flex;
+    gap: 4px;
+    width: fit-content;
+    padding: 4px;
+    border-radius: 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+}
+
+.theme-toggle button{
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 36px;
+    border-radius: 16px;
+    background: none;
+    color: var(--text-muted);
+}
+
+.theme-toggle button svg.lucide{
+    width: 20px;
+    height: 20px;
+}
+
+/* Выбранная тема */
+.theme-toggle button.active{
+    color: #ffffff;
+    background: linear-gradient(135deg, #6d28f0, #8b5cf6);
+}
+
+/* Блок «Скидка 10%» */
+.discount{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    background: var(--card);
+    border: 1px solid var(--border);
+}
+
+.discount svg.lucide{
+    width: 32px;
+    height: 32px;
+    color: var(--accent-light);
+}
+
+.discount strong{
+    display: block;
+    font-size: 17px;
+}
+
+.discount span{
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+
+/* ========== 5. ШАПКА: заголовок слева, колокольчик и аватар справа ========== */
+header{
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.page-title{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1;                            /* заголовок занимает всё свободное место */
+}
+
+.page-title > svg.lucide{
+    width: 44px;
+    height: 44px;
+    color: var(--accent-light);
+}
+
+.page-title h1{
+    font-size: 32px;
+    line-height: 1.1;
+}
+
+.page-title span{
+    font-size: 15px;
+    color: var(--text-muted);
+}
+
+header > button{
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: none;
+}
+
+header > button:hover{
+    background: var(--card-light);
+}
+
+header > img{
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--accent);
+    border: 2px solid var(--accent-light);
+}
+
+
+/* ========== 6. ТРИ КАРТОЧКИ В РЯД ========== */
+main{
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr) 320px;   /* пользователь | заказы | настройки */
+    gap: 24px;
+    align-items: start;
+}
+
+.card{
+    padding: 24px;
+    border-radius: var(--radius);
+    background: var(--card);
+    border: 1px solid var(--border);
+}
+
+.card h2{
+    font-size: 20px;
+}
+
+/* Когда кликнули «Мои заказы» или «Настройки» в меню, нужная карточка подсвечивается */
+.card:target{
+    border-color: var(--accent-light);
+}
+
+
+/* ========== 7. КАРТОЧКА ПОЛЬЗОВАТЕЛЯ ========== */
+.user-top{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 20px;
+}
+
+.user-avatar{
+    width: 84px;
+    height: 84px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--accent);
+    border: 3px solid var(--accent-light);
+}
+
+.user-info p{
+    margin: 4px 0 12px;
+    font-size: 14px;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;            /* длинная почта переносится, а не вылезает */
+}
+
+.edit-button{
+    padding: 9px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(135deg, #6d28f0, #8b5cf6);
+}
+
+.edit-button:hover{
+    filter: brightness(1.1);
+}
+
+/* Меню: строки с тонкими линиями между ними */
+.user-menu li{
+    border-top: 1px solid var(--border);
+}
+
+.user-menu a,
+.user-menu button{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 14px 8px;
+    background: none;
+    font-size: 15px;
+    text-align: left;
+    transition: color 0.2s;
+}
+
+.user-menu svg.lucide{
+    width: 22px;
+    height: 22px;
+    color: var(--accent-light);
+}
+
+.user-menu a:hover,
+.user-menu button:hover{
+    color: var(--accent-light);
+}
+
+.user-menu #logout:hover,
+.user-menu #logout:hover svg.lucide{
+    color: var(--danger);
+}
+
+
+/* ========== 8. ЗАКАЗЫ ========== */
+.card-head{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.all-orders{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: var(--accent-light);
+}
+
+.all-orders svg.lucide{
+    width: 16px;
+    height: 16px;
+}
+
+.all-orders:hover{
+    text-decoration: underline;
+}
+
+/* Одна строка заказа: номер | картинки | статус | цена | кнопка */
+.order{
+    display: grid;
+    grid-template-columns: 130px minmax(0, 1fr) 110px 110px auto;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.order:last-child{
+    border-bottom: none;
+}
+
+.order-number strong{
+    display: block;
+    font-size: 16px;
+}
+
+.order-number span{
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.order-images{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.order-images img{
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: var(--card-light);
+}
+
+/* Значок статуса. Цвет берётся из color, а фон и рамка — полупрозрачные от него */
+.status{
+    justify-self: start;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    background: color-mix(in srgb, currentColor 15%, transparent);
+    border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.status.delivered{ color: var(--success); }
+.status.shipping{ color: var(--accent-light); }
+.status.cancelled{ color: var(--danger); }
+
+.order-price{
+    text-align: right;
+    font-size: 18px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.details-button{
+    padding: 10px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--accent);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent-light);
+    transition: background 0.2s;
+}
+
+.details-button:hover{
+    color: #ffffff;
+    background: var(--accent);
+}
+
+.empty{
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--text-muted);
+    border-radius: 16px;
+    border: 1px dashed var(--border);
+}
+
+
+/* ========== 9. НАСТРОЙКИ ========== */
+.settings-card h2{
+    margin-bottom: 8px;
+}
+
+.setting-item{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+}
+
+.setting-item svg.lucide{
+    width: 22px;
+    height: 22px;
+    color: var(--accent-light);
+}
+
+.setting-item span{
+    flex: 1;                            /* текст занимает середину, переключатель уезжает вправо */
+    font-size: 15px;
+}
+
+/* Переключатель */
+.switch{
+    position: relative;
+    display: inline-block;
+    width: 52px;
+    height: 30px;
+    flex-shrink: 0;
+}
+
+.switch input{
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.slider{
+    position: absolute;
+    inset: 0;
+    border-radius: 30px;
+    background: var(--card-light);
+    border: 1px solid var(--border);
+    transition: background 0.3s;
+}
+
+.slider::before{
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s;
+}
+
+.switch input:checked + .slider{
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.switch input:checked + .slider::before{
+    transform: translateX(22px);
+}
+
+.switch input:focus-visible + .slider{
+    outline: 2px solid var(--accent-light);
+    outline-offset: 2px;
+}
+
+
+/* ========== 10. МЕНЬШИЕ ЭКРАНЫ ========== */
+@media (max-width: 1400px){
+    main{
+        grid-template-columns: 340px minmax(0, 1fr);    /* настройки уходят вниз на всю ширину */
+    }
+
+    .settings-card{
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 1000px){
+    main{
+        grid-template-columns: 1fr;                     /* всё друг под другом */
+    }
+
+    /* Заказ в две строки, чтобы поместиться на узком экране */
+    .order{
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "number price"
+            "images images"
+            "status button";
+    }
+
+    .order-number{ grid-area: number; }
+    .order-price{ grid-area: price; }
+    .order-images{ grid-area: images; }
+    .status{ grid-area: status; }
+    .details-button{
+        grid-area: button;
+        justify-self: end;
+    }
+}
+
+@media (max-width: 800px){
+    body{
+        grid-template-columns: 1fr;                     /* сайдбар уходит наверх */
+    }
+
+    .sidebar{
+        gap: 24px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .logo{
+        margin-bottom: 24px;
+    }
+
+    .content{
+        padding: 20px 16px;
+    }
+
+    .page-title h1{
+        font-size: 26px;
+    }
+}

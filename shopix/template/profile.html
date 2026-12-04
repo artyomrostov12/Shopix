@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopix | Профиль</title>
+    <link rel="stylesheet" href="../static/profile.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <nav class="navigation">
+            <a href="main-page.html" class="logo"><i data-lucide="handbag"></i>Shopix</a>
+            <ul>
+                <li><a href="main-page.html"><i data-lucide="house"></i>Главная</a></li>
+                <li><a href="shopping-cart.html"><i data-lucide="shopping-cart"></i>Корзина</a></li>
+                <li><a href="profile.html" class="active" aria-current="page"><i data-lucide="user-round"></i>Профиль</a></li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <!-- Переключатель темы: солнце и луна -->
+            <div class="theme-toggle" role="group" aria-label="Тема оформления">
+                <button type="button" data-theme-value="light" aria-label="Светлая тема"><i data-lucide="sun"></i></button>
+                <button type="button" data-theme-value="dark" aria-label="Тёмная тема"><i data-lucide="moon"></i></button>
+            </div>
+
+            <div class="discount">
+                <i data-lucide="gift"></i>
+                <div>
+                    <strong>Скидка 10%</strong>
+                    <span>на первый заказ</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="content">
+        <header>
+            <div class="page-title">
+                <i data-lucide="user-round"></i>
+                <div>
+                    <h1>Профиль</h1>
+                    <span>Ваши данные и настройки</span>
+                </div>
+            </div>
+            <button type="button" aria-label="Уведомления"><i data-lucide="bell"></i></button>
+            <img src="avatar.png" alt="Профиль">
+        </header>
+
+        <main>
+            <!-- 1. Карточка пользователя -->
+            <section class="card user-card" id="user">
+                <div class="user-top">
+                    <img class="user-avatar" src="avatar.png" alt="Аватар пользователя">
+                    <div class="user-info">
+                        <h2>Артём</h2>
+                        <p>artem@example.com</p>
+                        <button type="button" class="edit-button">Редактировать профиль</button>
+                    </div>
+                </div>
+
+                <ul class="user-menu">
+                    <li><a href="#orders"><i data-lucide="package"></i>Мои заказы</a></li>
+                    <li><a href="favorites.html"><i data-lucide="heart"></i>Избранное</a></li>
+                    <li><a href="#settings"><i data-lucide="settings"></i>Настройки</a></li>
+                    <li><button type="button" id="logout"><i data-lucide="log-out"></i>Выйти из аккаунта</button></li>
+                </ul>
+            </section>
+
+            <!-- 2. Заказы (список рисует profile.js) -->
+            <section class="card orders-card" id="orders">
+                <div class="card-head">
+                    <h2>Мои заказы</h2>
+                    <a href="orders.html" class="all-orders">Все заказы <i data-lucide="arrow-right"></i></a>
+                </div>
+                <ul id="orders-list"></ul>
+            </section>
+
+            <!-- 3. Настройки -->
+            <section class="card settings-card" id="settings">
+                <h2>Настройки</h2>
+
+                <div class="setting-item">
+                    <i data-lucide="moon"></i>
+                    <span>Тёмная тема</span>
+                    <label class="switch">
+                        <input type="checkbox" id="darkMode" aria-label="Тёмная тема">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-item">
+                    <i data-lucide="bell"></i>
+                    <span>Уведомления</span>
+                    <label class="switch">
+                        <input type="checkbox" id="notifications" aria-label="Уведомления">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-item">
+                    <i data-lucide="mail"></i>
+                    <span>Email-рассылки</span>
+                    <label class="switch">
+                        <input type="checkbox" id="emailNews" aria-label="Email-рассылки">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../js/profile.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopix | Главная</title>
+    <link rel="stylesheet" href="../static/main-page.css">
+</head>
+<body>
+    <aside class="sidebar">
+      <nav class="navigation">
+            <a href="main-page.html" class="logo"><i data-lucide="handbag"></i>Shopix</a>
+            <ul>
+                <li type="none"><a href="main-page.html" class="active" aria-current="page"><i data-lucide="house"></i>Главная</a></li>
+                <li type="none"><a href="shopping-cart.html"><i data-lucide="shopping-cart"></i>Корзина</a></li>
+                <li type="none"><a href="profile.html"><i data-lucide="user-round"></i>Профиль</a></li>
+            </ul>
+      </nav>  
+
+       <div class="sidebar-bottom">
+            <!-- Переключатель темы: солнце и луна -->
+            <div class="theme-toggle" role="group" aria-label="Тема оформления">
+                <button type="button" data-theme-value="light" aria-label="Светлая тема"><i data-lucide="sun"></i></button>
+                <button type="button" data-theme-value="dark" aria-label="Тёмная тема"><i data-lucide="moon"></i></button>
+            </div>
+
+            <div class="discount">
+                <i data-lucide="gift"></i>
+                <div>
+                    <strong>Скидка 10%</strong>
+                    <span>на первый заказ</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+    <div class="content">
+        <header>
+            <form action="" class="search" method="get">
+                <i data-lucide="search"></i>
+                <input type="search" name="q" placeholder="Поиск товаров..." aria-label="Поиск товаров">
+            </form>
+            <button type="button" aria-label="Уведомления"><i data-lucide="bell"></i></button>
+            <img src="avatar.png" alt="Профиль">
+        </header>
+
+        <main>
+            <div class="banner">
+                <div class="slide active">
+                    <div class="banner-text">
+                        <h1>Скидки до <span>50%</span></h1>
+                        <p>На популярные товары Shopix</p>
+                        <button>Перейти к покупкам -></button>
+                    </div>
+                    <img src="../images/gamepad.png" alt="PlayStation 5 gamepad">
+                </div>
+                <div class="slide">
+                    <div class="banner-text">
+                        <h1>Новый <span>iPhone 16 Pro Max</span></h1>
+                        <p>Уже в наличии</p>
+                        <button>Смотреть -></button>
+                    </div>
+                    <img src="../images/iphone.png" alt="iPhone 16 Pro Max">
+                </div>
+                <div class="slide">
+                    <div class="banner-text">
+                        <h1>AirPods 4 <span>-30%</span></h1>
+                        <p>Только эту неделю</p>
+                        <button>Смотреть -></button>
+                    </div>
+                    <img src="../images/airpods.png" alt="AirPods 4">
+                </div>
+                    <button class="arrow prev" aria-label="Назад"><i data-lucide="chevron-left"></i></button>
+                    <button class="arrow next" aria-label="Вперёд"><i data-lucide="chevron-right"></i></button>
+                <div class="dots">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+        
+        <section class="popular">
+            <div class="popular-header">
+                <h2>Популярные товары</h2>
+                <a href="">Смотреть все -></a>
+            </div>
+
+            <div class="products">
+                <div class="product">
+                    <button class="like" aria-label="В избранное"><i data-lucide="heart"></i></button>
+                    <img src="../images/airpods.png" alt="AirPods Pro">
+                    <h3>AirPods Pro</h3>
+                    <div class="product-bottom">
+                        <span class="price">24 990 ₽</span>
+                        <button class="to-cart" aria-label="В корзину"><i data-lucide="shopping-cart"></i></button>
+                    </div>
+                </div>
+
+                <div class="product">
+                    <button class="like" aria-label="В избранное"><i data-lucide="heart"></i></button>
+                    <img src="../images/iphone.png" alt="iPhone 16">
+                    <h3>iPhone 16 Pro Max</h3>
+                    <div class="product-bottom">
+                        <span class="price">89 990 ₽</span>
+                        <button class="to-cart" aria-label="В корзину"><i data-lucide="shopping-cart"></i></button>
+                    </div>
+                </div>
+                <div class="product">
+                    <button class="like" aria-label="В избранное"><i data-lucide="heart"></i></button>
+                    <img src="../images/ps5.png" alt="PlayStation 5">
+                    <h3>PlayStation 5</h3>
+                    <div class="product-bottom">
+                        <span class="price">67 000 ₽</span>
+                        <button class="to-cart" aria-label="В корзину"><i data-lucide="shopping-cart"></i></button>
+                    </div>
+                </div>
+                <div class="product">
+                    <button class="like" aria-label="В избранное"><i data-lucide="heart"></i></button>
+                    <img src="../images/orig-Photoroom.png" alt="GTA6">
+                    <h3>Grand Theft Auto VI</h3>
+                    <div class="product-bottom">
+                        <span class="price">7 000 ₽</span>
+                        <button class="to-cart" aria-label="В корзину"><i data-lucide="shopping-cart"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        </main>   
+
+        <div class="features">
+            <div class="feature">
+                <i data-lucide="truck"></i>
+                <div>
+                    <h3>Бесплатная доставка</h3>
+                    <span>от 10 000 ₽</span>
+                </div>
+            </div>
+            <div class="feature">
+                <i data-lucide="shield-check"></i>
+                <div>
+                    <h3>Гарантия</h3>
+                    <span>на все товары</span>
+                </div>
+            </div>
+            <div class="feature">
+                <i data-lucide="headset"></i>
+                <div>
+                    <h3>Поддержка</h3>
+                    <span>24/7</span>
+                </div>
+            </div>
+        </div>
+    </div>   
+    
+    <script src="https://unpkg.com/lucide@1.40.0"></script>
+    <script src="../js/main-page.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

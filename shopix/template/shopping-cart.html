@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopix | Корзина</title>
+    <link rel="stylesheet" href="../static/shopping-cart.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <nav class="navigation">
+           <a href="main-page.html" class="logo"><i data-lucide="handbag"></i>Shopix</a>
+            <ul>
+                <li><a href="main-page.html"><i data-lucide="house"></i>Главная</a></li>
+                <li><a href="shopping-cart.html" class="active" aria-current="page"><i data-lucide="shopping-cart"></i>Корзина</a></li>
+                <li><a href="profile.html"><i data-lucide="user-round"></i>Профиль</a></li>
+            </ul>
+        </nav>
+        <div class="discount">Скидка 10% на первый заказ</div>
+    </aside>
+    <div class="content">
+        <header>
+            <form class="search" action="" method="get">
+              <i data-lucide="search"></i>
+              <input type="search" name="q" placeholder="Поиск товаров..." aria-label="Поиск товаров">  
+            </form>
+            <button type="button" aria-label="Уведомления"><i data-lucide="bell"></i></button>
+            <img src="avatar.png" alt="Профиль">
+        </header>
+
+        <main>
+            <section class="cart-list">
+                <h1><i data-lucide="shopping-cart"></i>Корзина</h1>
+                <span>Ваши товары</span>
+                <ul id="cart-items"></ul>
+                <a href="main-menu.html">Продолжить покупки</a>
+            </section>
+            <aside class="summary">
+                <p class="total">Итого <strong id="total">0 $</strong></p>
+                <button type="button">Оформить заказ</button>
+                <form class="promo" action="" method="post">
+                    <input type="text" name="promo" placeholder="Введите промокод" aria-label="Промокод">
+                    <button type="submit">Активировать</button>
+                </form>
+                <p>Бесплатная доставка при заказе от 10 000 ₽</p>
+            </aside>
+        </main>
+    </div>    
+    <script src="https://unpkg.com/lucide@1.40.0"></script>
+    <script src="../js/shopping-cart.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
